@@ -3,8 +3,7 @@ use sensirion_i2c::i2c;
 
 /// Error conditions from accessing SHT4x sensors.
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-#[derive(Debug)]
-#[non_exhaustive]
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
 pub enum Error<E> {
     /// Failed I2C communication.
     I2c(E),
